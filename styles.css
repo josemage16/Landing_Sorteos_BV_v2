@@ -351,6 +351,94 @@ button {
 }
 
 /* ==========================================================================
+   Sponsor Top Logo Bar (Center Top - Dinámico según código en URL)
+   ========================================================================== */
+.sponsor-top-bar {
+  background: linear-gradient(180deg, #ffffff 0%, var(--vida-blue-subtle) 100%);
+  border-bottom: 1px solid var(--border-blue);
+  padding: 18px 0;
+}
+
+.sponsor-top-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sponsor-top-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  animation: sponsorFadeIn 0.35s ease-out;
+}
+
+.sponsor-top-label {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vida-burgundy);
+}
+
+.sponsor-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1.5px solid rgba(229, 178, 93, 0.55);
+  border-radius: var(--radius-md);
+  padding: 12px 28px;
+  min-width: 180px;
+  max-width: 340px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.sponsor-logo-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--vida-gold);
+}
+
+.sponsor-logo-link.is-static {
+  cursor: default;
+}
+
+.sponsor-logo-link.is-static:hover {
+  transform: none;
+}
+
+.sponsor-logo-img {
+  max-height: 76px;
+  max-width: 260px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sponsor-name-label {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vida-blue);
+}
+
+@keyframes sponsorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
    Hero Section
    ========================================================================== */
 .hero-section {

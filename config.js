@@ -25,6 +25,14 @@ const SORTEO_CONFIG = {
   // URL de la Aplicación Web de Google Apps Script (termina en /exec)
   WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbxkN4OHQ8FrQphkjx0VQNjQCeEDG0yk5eNi6JcCCH6qsCBBttjui1_HQMakiyWwjAKV2Q/exec",
 
+  // Planilla de Sponsors (mapeo "Codigo sorteo" -> "Logo")
+  SPONSORS_SPREADSHEET_ID: "1gTS4uFBAeCToLQKfv0WY6g_G9tOfNdWeU8Nm33s7rCA",
+  SPONSORS_SPREADSHEET_URL: "https://docs.google.com/spreadsheets/d/1gTS4uFBAeCToLQKfv0WY6g_G9tOfNdWeU8Nm33s7rCA/edit?usp=sharing",
+  // Nombre de pestaña de sponsors (dejar vacío para usar la primera pestaña)
+  SPONSORS_SHEET_NAME: "",
+  // Parámetros aceptados en la URL (ej: ?codigo=106 o ?code=106)
+  SPONSOR_URL_PARAMS: ["codigo", "codigo_sorteo", "codigosorteo", "code", "sorteo", "c", "id"],
+
   // Fallback solo si no hubiera conexión momentánea con Google Sheets
   FALLBACK_DRAW_DATE_ISO: "2026-12-23T18:00:00-03:00",
   FALLBACK_LOCALES: ["A", "B", "C", "D", "E"],

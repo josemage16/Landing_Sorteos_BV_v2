@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================================
   let gvizCounter = 0;
 
-  function fetchGoogleSheetColumn(sheetName) {
+  function fetchGoogleSheetTable(spreadsheetId, sheetName) {
     return new Promise((resolve, reject) => {
       const cbName = `__vidaGvizCb_${Date.now()}_${++gvizCounter}`;
       const script = document.createElement('script');
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (settled) return;
         settled = true;
         cleanup();
-        reject(new Error(`Tiempo de espera agotado al leer la hoja "${sheetName}"`));
+        reject(new Error(`Tiempo de espera agotado al leer la planilla "${spreadsheetId}"`));
       }, 9000);
 
       window[cbName] = (response) => {
@@ -73,26 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
         cleanup();
 
         if (!response || response.status !== 'ok' || !response.table) {
-          reject(new Error(`Respuesta inválida de la hoja "${sheetName}"`));
+          reject(new Error(`Respuesta inválida de Google Sheets (${sheetName || 'default'})`));
           return;
         }
-
-        const rows = response.table.rows || [];
-        const values = [];
-
-        rows.forEach((row, idx) => {
-          const cell = row && row.c && row.c[0];
-          if (!cell) return;
-          const raw = cell.f !== undefined && cell.f !== null ? String(cell.f).trim() : (cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '');
-          if (!raw) return;
-          // Omitir fila de título si Google Visualization la devolvió como primera fila de datos
-          if (idx === 0 && /^(locales?|comercio|comercios|pr[oó]ximo\s*sorteo|fechas?)$/i.test(raw)) {
-            return;
-          }
-          values.push({ raw, v: cell.v, f: cell.f });
-        });
-
-        resolve(values);
+        resolve(response.table);
       };
 
       script.onerror = () => {
@@ -100,13 +84,218 @@ document.addEventListener('DOMContentLoaded', () => {
         settled = true;
         clearTimeout(timer);
         cleanup();
-        reject(new Error(`No se pudo cargar la hoja "${sheetName}"`));
+        reject(new Error(`No se pudo cargar Google Sheets (${sheetName || 'default'})`));
       };
 
-      const encodedSheet = encodeURIComponent(sheetName);
-      script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:${cbName}&sheet=${encodedSheet}&_=${Date.now()}`;
+      const sheetParam = sheetName ? `&sheet=${encodeURIComponent(sheetName)}` : '';
+      script.src = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=responseHandler:${cbName}${sheetParam}&_=${Date.now()}`;
       document.head.appendChild(script);
     });
+  }
+
+  async function fetchGoogleSheetColumn(sheetName) {
+    const table = await fetchGoogleSheetTable(SPREADSHEET_ID, sheetName);
+    const rows = table.rows || [];
+    const values = [];
+
+    rows.forEach((row, idx) => {
+      const cell = row && row.c && row.c[0];
+      if (!cell) return;
+      const raw = cell.f !== undefined && cell.f !== null
+        ? String(cell.f).trim()
+        : (cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '');
+      if (!raw) return;
+      // Omitir fila de título si Google Visualization la devolvió como primera fila de datos
+      if (idx === 0 && /^(locales?|comercio|comercios|pr[oó]ximo\s*sorteo|fechas?)$/i.test(raw)) {
+        return;
+      }
+      values.push({ raw, v: cell.v, f: cell.f });
+    });
+
+    return values;
+  }
+
+  // ========================================================================
+  // 1B. LOGO DINÁMICO DE SPONSOR SEGÚN CÓDIGO EN LA URL
+  // ========================================================================
+  function normalizeHeader(text) {
+    return String(text || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function normalizeCode(val) {
+    const str = String(val === undefined || val === null ? '' : val).trim();
+    // Si es número con ".0" (ej. "106.0"), normalizar a "106"
+    if (/^\d+\.0+$/.test(str)) return str.replace(/\.0+$/, '');
+    return str.toLowerCase();
+  }
+
+  function getSponsorCodeFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const paramNames = cfg.SPONSOR_URL_PARAMS || ['codigo', 'codigo_sorteo', 'codigosorteo', 'code', 'sorteo', 'c', 'id'];
+
+    for (const key of paramNames) {
+      for (const [k, v] of params.entries()) {
+        if (k.toLowerCase() === key.toLowerCase() && v.trim()) {
+          return v.trim();
+        }
+      }
+    }
+
+    // Soporte para formato corto ?106 (clave única sin valor)
+    const entries = Array.from(params.entries());
+    if (entries.length === 1 && entries[0][0] && !entries[0][1]) {
+      return entries[0][0].trim();
+    }
+
+    // Soporte opcional en hash (#codigo=106 o #106, ignorando anclas de secciones)
+    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    const sectionAnchors = new Set(['hero', 'sorteo', 'cuenta-regresiva', 'participar', 'buenavida']);
+    if (rawHash && !sectionAnchors.has(rawHash.toLowerCase())) {
+      const hashMatch = rawHash.match(/^(?:codigo|codigo_sorteo|code|sorteo|c)=([^&]+)$/i);
+      if (hashMatch && hashMatch[1]) return decodeURIComponent(hashMatch[1]).trim();
+      if (/^[a-z0-9_-]{1,32}$/i.test(rawHash)) return rawHash;
+    }
+
+    return '';
+  }
+
+  function extractGoogleDriveFileId(url) {
+    const str = String(url || '').trim();
+    if (!str) return null;
+    const patterns = [
+      /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i,
+      /drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i,
+      /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i
+    ];
+    for (const rx of patterns) {
+      const m = str.match(rx);
+      if (m && m[1]) return m[1];
+    }
+    return null;
+  }
+
+  function buildLogoImageCandidates(rawUrl) {
+    const trimmed = String(rawUrl || '').trim();
+    if (!trimmed) return [];
+    const driveId = extractGoogleDriveFileId(trimmed);
+    if (driveId) {
+      return [
+        `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`,
+        `https://lh3.googleusercontent.com/d/${driveId}=w1000`,
+        `https://drive.google.com/uc?export=view&id=${driveId}`
+      ];
+    }
+    return [trimmed];
+  }
+
+  function getCellText(cell) {
+    if (!cell) return '';
+    if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
+      return String(cell.f).trim();
+    }
+    if (cell.v !== undefined && cell.v !== null) {
+      return String(cell.v).trim();
+    }
+    return '';
+  }
+
+  async function loadSponsorLogo() {
+    const sponsorCode = getSponsorCodeFromUrl();
+    const sponsorsSheetId = cfg.SPONSORS_SPREADSHEET_ID;
+    const barEl = document.getElementById('sponsor-top-bar');
+    const linkEl = document.getElementById('sponsor-logo-link');
+    const imgEl = document.getElementById('sponsor-logo-img');
+    const nameEl = document.getElementById('sponsor-name-label');
+
+    if (!sponsorCode || !sponsorsSheetId || !barEl || !linkEl || !imgEl) return;
+
+    try {
+      const table = await fetchGoogleSheetTable(sponsorsSheetId, cfg.SPONSORS_SHEET_NAME || '');
+      const cols = table.cols || [];
+      const rows = table.rows || [];
+      if (rows.length === 0) return;
+
+      // Detectar encabezados (en table.cols o en la primera fila si parsedNumHeaders === 0)
+      let headers = cols.map((c) => normalizeHeader(c && c.label));
+      let dataStartRow = 0;
+
+      const hasColHeaders = headers.some((h) => h.includes('codigo') || h === 'logo');
+      if (!hasColHeaders && rows[0] && rows[0].c) {
+        headers = rows[0].c.map((cell) => normalizeHeader(getCellText(cell)));
+        dataStartRow = 1;
+      }
+
+      const codeIdx = headers.findIndex((h) => h === 'codigo sorteo' || h === 'codigosorteo' || h === 'codigo');
+      const logoIdx = headers.findIndex((h) => h === 'logo');
+      const comercioIdx = headers.findIndex((h) => h === 'comercio' || h === 'nombre' || h === 'sponsor');
+      const urlIdx = headers.findIndex((h) => h === 'url comercio' || h === 'url' || h === 'web');
+
+      if (codeIdx === -1 || logoIdx === -1) {
+        console.warn('No se encontraron las columnas "Codigo sorteo" y "Logo" en la planilla de sponsors.');
+        return;
+      }
+
+      const targetNorm = normalizeCode(sponsorCode);
+      let matched = null;
+
+      for (let i = dataStartRow; i < rows.length; i++) {
+        const cells = (rows[i] && rows[i].c) || [];
+        const rowCode = getCellText(cells[codeIdx]);
+        if (rowCode && normalizeCode(rowCode) === targetNorm) {
+          matched = {
+            comercio: comercioIdx !== -1 ? getCellText(cells[comercioIdx]) : '',
+            logo: getCellText(cells[logoIdx]),
+            url: urlIdx !== -1 ? getCellText(cells[urlIdx]) : ''
+          };
+          break;
+        }
+      }
+
+      if (!matched || !matched.logo) return;
+
+      const candidates = buildLogoImageCandidates(matched.logo);
+      if (candidates.length === 0) return;
+
+      const sponsorName = matched.comercio || `Sponsor #${sponsorCode}`;
+      imgEl.alt = `Logo ${sponsorName}`;
+
+      if (matched.url && /^https?:\/\//i.test(matched.url)) {
+        linkEl.href = matched.url;
+        linkEl.classList.remove('is-static');
+        linkEl.setAttribute('aria-label', `Visitar ${sponsorName}`);
+      } else {
+        linkEl.removeAttribute('href');
+        linkEl.classList.add('is-static');
+      }
+
+      if (nameEl && matched.comercio) {
+        nameEl.textContent = matched.comercio;
+        nameEl.classList.remove('hidden');
+      }
+
+      let candidateIdx = 0;
+      const tryNextImage = () => {
+        if (candidateIdx >= candidates.length) {
+          barEl.classList.add('hidden');
+          return;
+        }
+        imgEl.src = candidates[candidateIdx++];
+      };
+
+      imgEl.onload = () => {
+        barEl.classList.remove('hidden');
+      };
+      imgEl.onerror = tryNextImage;
+
+      tryNextImage();
+    } catch (err) {
+      console.warn('No se pudo cargar el logo del sponsor:', err);
+    }
   }
 
   // ========================================================================
@@ -298,6 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Iniciar carga en paralelo desde Google Sheets
+  loadSponsorLogo();
   loadLocales();
   loadNextDrawDate();
 
