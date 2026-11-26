@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteo VIDA | Ganá una Orden de Compra Valor $3.000</title>
+  <meta name="description"
+    content="VIDA sortea una orden de compra valor $3.000 en tu comercio de confianza. Participá gratis completando el formulario. Si sos socio de VIDA, ¡tenés doble chance!">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/icon.png">
+
+  <!-- Google Fonts: Outfit & Quicksand (Identidad VIDA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar">
+    <div class="container top-bar-container">
+      <div class="top-announcement-text">
+        <span class="badge-gold"><i class="fa-solid fa-trophy"></i> Sorteo VIDA</span>
+        <span>Orden de compra <strong>$3.000</strong> en tu comercio de confianza · Próximo sorteo: <strong id="top-draw-date">Cargando fecha...</strong></span>
+      </div>
+      <div class="top-contact-links">
+        <a href="tel:08008320" class="top-link" id="top-phone-link"><i class="fa-solid fa-phone"></i> 0800 8320</a>
+        <span class="divider">|</span>
+        <a href="https://www.instagram.com/vidaserviciodecomp/" target="_blank" rel="noopener noreferrer" class="top-link">
+          <i class="fa-brands fa-instagram"></i> @vidaserviciodecomp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header (VIDA Style) -->
+  <header class="main-header" id="main-header">
+    <div class="container header-container">
+      <a href="#hero" class="brand-logo" aria-label="VIDA Inicio">
+        <img src="assets/logovida.png" alt="VIDA Servicio de Compañía" class="header-logo-img">
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#sorteo" class="nav-item">Sorteo</a></li>
+          <li><a href="#cuenta-regresiva" class="nav-item">Próximo Sorteo</a></li>
+          <li><a href="#participar" class="nav-item">Participar</a></li>
+          <li><a href="#buenavida" class="nav-item">BUENAVIDA</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#participar" class="btn-pill btn-pill-burgundy" id="btn-header-cta">
+          <i class="fa-solid fa-ticket"></i> Participar Ahora
+        </a>
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="#sorteo" class="mobile-nav-item">Sorteo</a></li>
+        <li><a href="#cuenta-regresiva" class="mobile-nav-item">Próximo Sorteo</a></li>
+        <li><a href="#participar" class="mobile-nav-item">Formulario de Participación</a></li>
+        <li><a href="#buenavida" class="mobile-nav-item">Beneficios BUENAVIDA</a></li>
+        <li class="mobile-cta-wrap">
+          <a href="#participar" class="btn-pill btn-pill-burgundy w-100">
+            <i class="fa-solid fa-ticket"></i> Participar Ahora
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-decor" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>VIDA · Único servicio de compañía presente en todo el país</span>
+          </div>
+
+          <h1 class="hero-title">
+            VIDA sortea una orden de compra valor <span class="highlight-gold">$3.000</span> en tu comercio de confianza
+          </h1>
+
+          <p class="hero-subtitle">
+            Participá dejando tus datos en este formulario, en los cupones en el comercio, acercándote a la oficina de VIDA más cercana o con tu asesora de VIDA de confianza.
+          </p>
+
+          <div class="double-chance-callout">
+            <div class="dc-icon"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <strong>¡No debés ser socio para participar!</strong>
+              <span>Pero si sos socio de VIDA, tenés <strong>DOBLE CHANCE</strong> de ganar.</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#participar" class="btn-pill btn-pill-gold btn-lg">
+              <i class="fa-solid fa-ticket"></i> Completar Formulario
+            </a>
+            <a href="#sorteo" class="btn-pill btn-pill-ghost btn-lg">
+              <i class="fa-solid fa-circle-info"></i> Ver Detalles del Sorteo
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Official Voucher Showcase -->
+        <div class="hero-visual">
+          <div class="hero-ticket-showcase">
+            <div class="ticket-badge-floating">
+              <i class="fa-solid fa-bolt"></i> Socios: 2x Chances
+            </div>
+
+            <div class="golden-ticket">
+              <div class="ticket-top">
+                <img src="assets/logovida.png" alt="VIDA" class="ticket-logo">
+                <span class="ticket-tag">SORTEO OFICIAL</span>
+              </div>
+
+              <div class="ticket-body">
+                <p class="ticket-kicker">PREMIO DEL SORTEO</p>
+                <div class="prize-amount-hero">$3.000</div>
+                <h2 class="ticket-prize-title">Orden de Compra en tu Comercio de Confianza</h2>
+                <p class="ticket-prize-sub">Sin obligación de compra · Válido en comercios adheridos de todo el país.</p>
+
+                <div class="ticket-meta-grid">
+                  <div>
+                    <span class="meta-label">PRÓXIMO SORTEO</span>
+                    <strong class="meta-value" id="hero-ticket-date">Cargando...</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">COBERTURA</span>
+                    <strong class="meta-value">Todo el País</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ticket-perforation" aria-hidden="true"></div>
+
+              <div class="ticket-footer">
+                <div class="ticket-code-box">
+                  <span class="meta-label">SEGUÍ LOS RESULTADOS EN INSTAGRAM</span>
+                  <a href="https://www.instagram.com/vidaserviciodecomp/" target="_blank" rel="noopener noreferrer" class="ticket-ig-link">
+                    <i class="fa-brands fa-instagram"></i> @vidaserviciodecomp
+                  </a>
+                </div>
+                <a href="#participar" class="ticket-cta-mini">Participar <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CUENTA REGRESIVA (Sincronizada con la hoja "fechas")
+         ==================================================================== -->
+    <section class="countdown-banner-section" id="cuenta-regresiva">
+      <div class="container">
+        <div class="countdown-banner-card">
+          <div class="cb-left">
+            <span class="cb-eyebrow"><i class="fa-regular fa-calendar-check"></i> Cuenta Regresiva Oficial</span>
+            <h2>Faltan muy pocos días para el próximo sorteo</h2>
+            <p class="cb-date-line">
+              Fecha programada: <strong id="countdown-date-label">Consultando hoja de fechas...</strong>
+            </p>
+          </div>
+
+          <div class="cb-right">
+            <div class="countdown-boxes" id="countdown-boxes" aria-live="polite">
+              <div class="cb-unit">
+                <span class="cb-num" id="cd-days">--</span>
+                <span class="cb-lbl">Días</span>
+              </div>
+              <span class="cb-sep">:</span>
+              <div class="cb-unit">
+                <span class="cb-num" id="cd-hours">--</span>
+                <span class="cb-lbl">Horas</span>
+              </div>
+              <span class="cb-sep">:</span>
+              <div class="cb-unit">
+                <span class="cb-num" id="cd-minutes">--</span>
+                <span class="cb-lbl">Min</span>
+              </div>
+              <span class="cb-sep">:</span>
+              <div class="cb-unit">
+                <span class="cb-num" id="cd-seconds">--</span>
+                <span class="cb-lbl">Seg</span>
+              </div>
+            </div>
+            <p class="cb-status-msg hidden" id="countdown-status-msg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN: SORTEO (Todos los puntos solicitados)
+         ==================================================================== -->
+    <section class="section sorteo-info-section" id="sorteo">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-eyebrow"><i class="fa-solid fa-gift"></i> Información del Sorteo</span>
+          <h2 class="section-title">Sorteo</h2>
+          <p class="section-subtitle">
+            VIDA sortea una orden de compra valor <strong>$3.000</strong> en tu comercio de confianza. Conocé todo lo que necesitás saber para participar.
+          </p>
+        </div>
+
+        <div class="info-cards-grid">
+          <!-- Card 1: Premio -->
+          <article class="info-card info-card-highlight">
+            <div class="info-card-icon icon-gold"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h3>Orden de compra valor $3.000</h3>
+            <p>
+              VIDA sortea una <strong>orden de compra valor $3.000</strong> para usar directamente en tu comercio de confianza.
+            </p>
+          </article>
+
+          <!-- Card 2: Dónde y cómo participar -->
+          <article class="info-card">
+            <div class="info-card-icon icon-blue"><i class="fa-solid fa-store"></i></div>
+            <h3>Múltiples formas de participar</h3>
+            <p>
+              Participá dejando tus datos en este formulario, en los <strong>cupones en el comercio</strong>, acercándote a la <strong>oficina de VIDA más cercana</strong> o con tu <strong>asesora de VIDA de confianza</strong>.
+            </p>
+          </article>
+
+          <!-- Card 3: Doble Chance Socios -->
+          <article class="info-card">
+            <div class="info-card-icon icon-burgundy"><i class="fa-solid fa-heart"></i></div>
+            <h3>No debés ser socio, pero si lo sos: ¡doble chance!</h3>
+            <p>
+              La participación está abierta a todo el público. No necesitás ser socio para participar, <strong>pero si ya sos socio de VIDA, tenés doble chance</strong> de ganar.
+            </p>
+          </article>
+
+          <!-- Card 4: Presencia en todo el país -->
+          <article class="info-card">
+            <div class="info-card-icon icon-blue"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3>Presentes en todo el país</h3>
+            <p>
+              <strong>VIDA, único servicio de compañía presente en todo el país</strong>, acompañando a las familias uruguayas en cada departamento.
+            </p>
+          </article>
+
+          <!-- Card 5: Afiliate + BUENAVIDA -->
+          <article class="info-card">
+            <div class="info-card-icon icon-gold"><i class="fa-solid fa-tags"></i></div>
+            <h3>Beneficios de BUENAVIDA</h3>
+            <p>
+              Afiliate hoy a VIDA y accedé además a todos los descuentos y beneficios exclusivos de <strong>BUENAVIDA</strong>.
+            </p>
+            <a href="https://www.vida.com.uy/buenavida" target="_blank" rel="noopener noreferrer" class="card-action-link">
+              www.vida.com.uy/buenavida <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </article>
+
+          <!-- Card 6: Instagram -->
+          <article class="info-card">
+            <div class="info-card-icon icon-instagram"><i class="fa-brands fa-instagram"></i></div>
+            <h3>Seguinos en Instagram</h3>
+            <p>
+              Seguinos en Instagram para saber cuándo será el próximo sorteo y conocer a los ganadores en <strong>@vidaserviciodecomp</strong>.
+            </p>
+            <a href="https://www.instagram.com/vidaserviciodecomp/" target="_blank" rel="noopener noreferrer" class="card-action-link">
+              Ir a @vidaserviciodecomp <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FORMULARIO DE PARTICIPACIÓN (Local desde hoja "locales" -> guarda en "datos")
+         ==================================================================== -->
+    <section class="section form-section" id="participar">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-eyebrow"><i class="fa-solid fa-ticket"></i> Inscripción Gratuita</span>
+          <h2 class="section-title">Completá tus Datos y Participá</h2>
+          <p class="section-subtitle">
+            Elegí tu comercio de confianza, ingresá tu nombre y celular. ¡Te lleva menos de 30 segundos!
+          </p>
+        </div>
+
+        <div class="form-layout">
+          <!-- Left: Live Digital Coupon Preview -->
+          <aside class="coupon-preview-panel">
+            <div class="live-coupon" id="live-coupon-card">
+              <div class="live-coupon-header">
+                <img src="assets/logovida.png" alt="VIDA" class="live-coupon-logo">
+                <span class="live-status-pill"><i class="fa-solid fa-circle"></i> Tu Cupón Digital</span>
+              </div>
+
+              <div class="live-coupon-body">
+                <span class="live-label">PREMIO</span>
+                <p class="live-prize-tag">Orden de compra valor $3.000</p>
+
+                <span class="live-label">PARTICIPANTE</span>
+                <h3 class="live-name" id="preview-nombre">TU NOMBRE</h3>
+
+                <div class="live-details-grid">
+                  <div>
+                    <span class="live-label">LOCAL / COMERCIO</span>
+                    <strong id="preview-local">Seleccioná un local</strong>
+                  </div>
+                  <div>
+                    <span class="live-label">CELULAR</span>
+                    <strong id="preview-celular">09X XXX XXX</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ticket-perforation dark-notch" aria-hidden="true"></div>
+
+              <div class="live-coupon-footer">
+                <div>
+                  <span class="live-label">PRÓXIMO SORTEO</span>
+                  <strong class="live-code" id="preview-fecha">Consultando fecha...</strong>
+                </div>
+                <div class="live-qr-stub" title="Socios VIDA: Doble Chance">
+                  <span>2X</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="instagram-promo-card">
+              <div class="ig-promo-icon"><i class="fa-brands fa-instagram"></i></div>
+              <div>
+                <h4>Enterate de los ganadores</h4>
+                <p>
+                  Seguinos en <a href="https://www.instagram.com/vidaserviciodecomp/" target="_blank" rel="noopener noreferrer"><strong>@vidaserviciodecomp</strong></a> para ver la fecha del próximo sorteo y los ganadores.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: 3-Field Form (Local, Nombre, Celular) -->
+          <div class="form-card">
+            <form id="sorteo-form" novalidate>
+              <div class="form-group">
+                <label for="local">Local / Comercio de confianza <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="local" name="local" required disabled>
+                    <option value="">Cargando locales disponibles...</option>
+                  </select>
+                </div>
+                <span class="field-hint" id="locales-status-hint">
+                  <i class="fa-solid fa-rotate fa-spin"></i> Sincronizando lista de locales...
+                </span>
+                <span class="error-msg">Por favor, seleccioná un local de la lista.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="nombre">Nombre completo <span class="req">*</span></label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. María Rodríguez" autocomplete="name" required>
+                <span class="error-msg">Por favor, ingresá tu nombre.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="celular">Número de celular <span class="req">*</span></label>
+                <input type="tel" id="celular" name="celular" placeholder="Ej. 099 123 456" inputmode="tel" maxlength="15" required>
+                <span class="error-msg">Ingresá un número de celular válido (ej. 09X XXX XXX).</span>
+              </div>
+
+              <button type="submit" class="btn-pill btn-pill-burgundy btn-lg w-100" id="btn-submit-form">
+                <span id="submit-btn-text"><i class="fa-solid fa-ticket"></i> Participar del Sorteo</span>
+                <span id="submit-spinner" class="spinner hidden" aria-hidden="true"></span>
+              </button>
+
+              <p class="form-disclaimer">
+                <i class="fa-solid fa-shield-halved"></i> Tus datos se utilizan únicamente para registrar tu participación en el sorteo y contactarte en caso de resultar ganador.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         AFILIATE + BUENAVIDA + INSTAGRAM BANNER
+         ==================================================================== -->
+    <section class="section bv-section" id="buenavida">
+      <div class="container">
+        <div class="bv-banner">
+          <div class="bv-content">
+            <img src="assets/LogoBVhoriz.png" alt="BUENAVIDA" class="bv-logo">
+            <span class="bv-kicker">VIDA · Único servicio de compañía presente en todo el país</span>
+            <h2>Afiliate hoy y accedé además a los beneficios de BUENAVIDA</h2>
+            <p>
+              Además de contar con el respaldo de VIDA en todo Uruguay y tener <strong>doble chance en los sorteos</strong>, disfrutás de beneficios y descuentos exclusivos en gastronomía, compras, viajes y bienestar.
+            </p>
+            <div class="bv-actions">
+              <a href="https://www.vida.com.uy/buenavida" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-gold">
+                <i class="fa-solid fa-gift"></i> Conocer BUENAVIDA
+              </a>
+              <a href="https://wa.me/59822043739?text=Hola,%20quiero%20afiliarme%20a%20VIDA%20y%20acceder%20a%20BUENAVIDA."
+                target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-ghost">
+                <i class="fa-brands fa-whatsapp"></i> Afiliarme Hoy
+              </a>
+            </div>
+          </div>
+
+          <div class="bv-gallery">
+            <div class="bv-tile">
+              <img src="assets/cat-shopping.jpg" alt="Orden de compra en tu comercio de confianza" loading="lazy">
+              <span>Comercios de Confianza</span>
+            </div>
+            <div class="bv-tile">
+              <img src="assets/cat-dining.jpg" alt="Beneficios BUENAVIDA" loading="lazy">
+              <span>Beneficios BUENAVIDA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logovidauruguay.png" alt="VIDA Uruguay" class="footer-logo">
+        <p>VIDA, único servicio de compañía presente en todo el país. Acompañándote con respaldo y beneficios en cada departamento del Uruguay.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sorteo</h4>
+        <ul>
+          <li><a href="#sorteo">Información del Sorteo</a></li>
+          <li><a href="#cuenta-regresiva">Próximo Sorteo</a></li>
+          <li><a href="#participar">Participar Ahora</a></li>
+          <li><a href="https://www.vida.com.uy/buenavida" target="_blank" rel="noopener noreferrer">Beneficios BUENAVIDA</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto &amp; Redes</h4>
+        <ul>
+          <li><a href="tel:08008320"><i class="fa-solid fa-phone"></i> 0800 8320</a></li>
+          <li>
+            <a href="https://www.instagram.com/vidaserviciodecomp/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-instagram"></i> @vidaserviciodecomp
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/59822043739?text=Hola,%20quisiera%20consultar%20sobre%20el%20Sorteo%20VIDA."
+              target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp VIDA</a>
+          </li>
+          <li>
+            <a href="https://www.vida.com.uy" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-globe"></i> www.vida.com.uy
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> VIDA Servicio de Compañía · Todos los derechos reservados.</p>
+        <p>No debés ser socio para participar · Si sos socio, doble chance.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/59822043739?text=Hola,%20quisiera%20consultar%20sobre%20el%20Sorteo%20VIDA."
+    class="whatsapp-float" id="whatsapp-float-btn" target="_blank" rel="noopener noreferrer"
+    aria-label="Consultar por WhatsApp">
+    <img src="assets/whatsapp.png" alt="WhatsApp">
+  </a>
+
+  <!-- ====================================================================
+       MODAL DE CONFIRMACIÓN
+       ==================================================================== -->
+  <div class="modal-overlay" id="modal-success" role="dialog" aria-modal="true" aria-labelledby="modal-success-title" hidden>
+    <div class="modal-dialog modal-success-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+      <div class="success-badge-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <h3 id="modal-success-title">¡Participación Registrada!</h3>
+      <p class="modal-lead">Ya estás participando por la orden de compra valor <strong>$3.000</strong> en tu comercio de confianza.</p>
+
+      <div class="voucher-box">
+        <div class="voucher-top">
+          <img src="assets/logovida.png" alt="VIDA" class="voucher-logo">
+          <span class="voucher-campaign">Sorteo VIDA · $3.000</span>
+        </div>
+
+        <div class="voucher-details">
+          <div><span>Local:</span> <strong id="voucher-local">-</strong></div>
+          <div><span>Nombre:</span> <strong id="voucher-nombre">-</strong></div>
+          <div><span>Celular:</span> <strong id="voucher-celular">-</strong></div>
+          <div><span>Registro:</span> <strong id="voucher-timestamp">-</strong></div>
+        </div>
+      </div>
+
+      <div class="modal-actions-2">
+        <a href="https://www.instagram.com/vidaserviciodecomp/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-instagram">
+          <i class="fa-brands fa-instagram"></i> Seguir a @vidaserviciodecomp
+        </a>
+        <a href="https://www.vida.com.uy/buenavida" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-blue">
+          <i class="fa-solid fa-gift"></i> Ver BUENAVIDA
+        </a>
+      </div>
+
+      <p class="modal-sync-note" id="modal-sync-note"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
