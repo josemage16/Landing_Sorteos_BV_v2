@@ -1162,6 +1162,20 @@ button {
   box-shadow: var(--shadow-md);
 }
 
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 14px;
+}
+
+.form-group input[readonly] {
+  background: var(--vida-blue-subtle);
+  border-color: rgba(27, 53, 128, 0.25);
+  color: var(--vida-blue-dark);
+  font-weight: 700;
+  cursor: default;
+}
+
 .form-group {
   margin-bottom: 20px;
 }
@@ -1845,7 +1859,8 @@ button {
   .footer-grid,
   .voucher-details,
   .modal-actions-2,
-  .bv-gallery {
+  .bv-gallery,
+  .form-row-2 {
     grid-template-columns: 1fr;
   }
 

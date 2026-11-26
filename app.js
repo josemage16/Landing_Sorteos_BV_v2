@@ -204,6 +204,68 @@ document.addEventListener('DOMContentLoaded', () => {
     return '';
   }
 
+  // Estado de sponsor pre-cargado desde la URL + planilla de sponsors
+  const sponsorState = {
+    code: '',
+    comercio: ''
+  };
+
+  function applySponsorPrefill() {
+    const elComercio = document.getElementById('comercio');
+    const elCodigo = document.getElementById('codigo');
+    const elLocal = document.getElementById('local');
+    const elPreviewLocal = document.getElementById('preview-local');
+
+    if (elCodigo && sponsorState.code) {
+      elCodigo.value = sponsorState.code;
+      elCodigo.readOnly = true;
+    }
+
+    if (elComercio && sponsorState.comercio) {
+      elComercio.value = sponsorState.comercio;
+      elComercio.readOnly = true;
+    }
+
+    // Sincronizar también en el desplegable de Locales si ya cargó
+    if (elLocal && !elLocal.disabled && (sponsorState.comercio || sponsorState.code)) {
+      const label = sponsorState.comercio && sponsorState.code
+        ? `${sponsorState.comercio} (Cód. ${sponsorState.code})`
+        : (sponsorState.comercio || `Código ${sponsorState.code}`);
+
+      // Buscar si ya existe opción coincidente o opción previa inyectada
+      let opt = elLocal.querySelector('option[data-sponsor-auto="true"]');
+      if (!opt) {
+        const existing = Array.from(elLocal.options).find(
+          (o) => o.value.trim().toLowerCase() === sponsorState.comercio.trim().toLowerCase()
+        );
+        if (existing) {
+          elLocal.value = existing.value;
+        } else {
+          opt = document.createElement('option');
+          opt.dataset.sponsorAuto = 'true';
+          opt.value = label;
+          opt.textContent = label;
+          elLocal.insertBefore(opt, elLocal.options[1] || null);
+          elLocal.value = label;
+        }
+      } else {
+        opt.value = label;
+        opt.textContent = label;
+        elLocal.value = label;
+      }
+    }
+
+    if (elPreviewLocal) {
+      if (sponsorState.comercio && sponsorState.code) {
+        elPreviewLocal.textContent = `${sponsorState.comercio} · Cód. ${sponsorState.code}`;
+      } else if (sponsorState.comercio) {
+        elPreviewLocal.textContent = sponsorState.comercio;
+      } else if (elLocal && elLocal.value) {
+        elPreviewLocal.textContent = elLocal.value;
+      }
+    }
+  }
+
   async function loadSponsorLogo() {
     const sponsorCode = getSponsorCodeFromUrl();
     const sponsorsSheetId = cfg.SPONSORS_SPREADSHEET_ID;
@@ -212,7 +274,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgEl = document.getElementById('sponsor-logo-img');
     const nameEl = document.getElementById('sponsor-name-label');
 
-    if (!sponsorCode || !sponsorsSheetId || !barEl || !linkEl || !imgEl) return;
+    if (!sponsorCode) return;
+
+    // Pre-llenar el código de inmediato desde la URL
+    sponsorState.code = sponsorCode;
+    applySponsorPrefill();
+
+    if (!sponsorsSheetId || !barEl || !linkEl || !imgEl) return;
 
     try {
       const table = await fetchGoogleSheetTable(sponsorsSheetId, cfg.SPONSORS_SHEET_NAME || '');
@@ -248,6 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rowCode = getCellText(cells[codeIdx]);
         if (rowCode && normalizeCode(rowCode) === targetNorm) {
           matched = {
+            code: rowCode.replace(/\.0+$/, ''),
             comercio: comercioIdx !== -1 ? getCellText(cells[comercioIdx]) : '',
             logo: getCellText(cells[logoIdx]),
             url: urlIdx !== -1 ? getCellText(cells[urlIdx]) : ''
@@ -256,7 +325,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      if (!matched || !matched.logo) return;
+      if (!matched) return;
+
+      // Pre-llenar Comercio y Código en el formulario
+      if (matched.code) sponsorState.code = matched.code;
+      if (matched.comercio) sponsorState.comercio = matched.comercio;
+      applySponsorPrefill();
+
+      if (!matched.logo) return;
 
       const candidates = buildLogoImageCandidates(matched.logo);
       if (candidates.length === 0) return;
@@ -321,6 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     selectLocal.disabled = false;
+    applySponsorPrefill();
     if (localesHint) {
       localesHint.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--success);"></i> ${sourceLabel}`;
     }
@@ -492,9 +569,11 @@ document.addEventListener('DOMContentLoaded', () => {
   loadNextDrawDate();
 
   // ========================================================================
-  // 4. FORMULARIO & VISTA PREVIA DEL CUPÓN (Local, Nombre, Celular)
+  // 4. FORMULARIO & VISTA PREVIA DEL CUPÓN (Comercio, Código, Local, Nombre, Celular)
   // ========================================================================
   const form = document.getElementById('sorteo-form');
+  const inputComercio = document.getElementById('comercio');
+  const inputCodigo = document.getElementById('codigo');
   const inputNombre = document.getElementById('nombre');
   const inputCelular = document.getElementById('celular');
   const previewNombre = document.getElementById('preview-nombre');
@@ -518,7 +597,15 @@ document.addEventListener('DOMContentLoaded', () => {
       previewNombre.textContent = val ? val.toUpperCase() : 'TU NOMBRE';
     }
     if (previewLocal) {
-      previewLocal.textContent = selectLocal.value || 'Seleccioná un local';
+      const comercioVal = inputComercio ? inputComercio.value.trim() : '';
+      const codigoVal = inputCodigo ? inputCodigo.value.trim() : '';
+      if (comercioVal && codigoVal) {
+        previewLocal.textContent = `${comercioVal} · Cód. ${codigoVal}`;
+      } else if (comercioVal) {
+        previewLocal.textContent = comercioVal;
+      } else {
+        previewLocal.textContent = selectLocal.value || 'Seleccioná un local';
+      }
     }
     if (previewCelular) {
       previewCelular.textContent = inputCelular.value.trim() || '09X XXX XXX';
@@ -526,6 +613,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (selectLocal) selectLocal.addEventListener('change', updatePreview);
+  if (inputComercio) inputComercio.addEventListener('input', updatePreview);
+  if (inputCodigo) inputCodigo.addEventListener('input', updatePreview);
   if (inputNombre) inputNombre.addEventListener('input', updatePreview);
   if (inputCelular) {
     inputCelular.addEventListener('input', (e) => {
@@ -637,8 +726,14 @@ document.addEventListener('DOMContentLoaded', () => {
         timeZone: 'America/Montevideo'
       }).format(new Date());
 
+      const comercioVal = inputComercio ? inputComercio.value.trim() : '';
+      const codigoVal = inputCodigo ? inputCodigo.value.trim() : '';
+      const localVal = selectLocal.value.trim();
+
       const payload = {
-        local: selectLocal.value.trim(),
+        local: localVal,
+        comercio: comercioVal,
+        codigo: codigoVal,
         nombre: inputNombre.value.trim(),
         celular: inputCelular.value.trim(),
         timestamp: nowFormatted
@@ -681,6 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
       submitSpinner.classList.add('hidden');
 
       form.reset();
+      applySponsorPrefill();
       updatePreview();
       openModal('modal-success');
       launchConfetti();

@@ -19,13 +19,20 @@ function doPost(e) {
     if (!sheet) sheet = ss.insertSheet(SHEET_DATOS);
 
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(["Timestamp", "Local", "Nombre", "Celular"]);
-      sheet.getRange(1, 1, 1, 4).setBackground("#1b3580").setFontColor("#ffffff").setFontWeight("bold");
+      sheet.appendRow(["Timestamp", "Local", "Nombre", "Celular", "Comercio", "Código"]);
+      sheet.getRange(1, 1, 1, 6).setBackground("#1b3580").setFontColor("#ffffff").setFontWeight("bold");
       sheet.setFrozenRows(1);
     }
 
     const ts = Utilities.formatDate(new Date(), "America/Montevideo", "dd/MM/yyyy HH:mm:ss");
-    sheet.appendRow([ts, String(data.local || "").trim(), String(data.nombre || "").trim(), String(data.celular || "").trim()]);
+    sheet.appendRow([
+      ts,
+      String(data.local || "").trim(),
+      String(data.nombre || "").trim(),
+      String(data.celular || "").trim(),
+      String(data.comercio || "").trim(),
+      String(data.codigo || "").trim()
+    ]);
 
     return ContentService.createTextOutput(JSON.stringify({ result: "success", timestamp: ts })).setMimeType(ContentService.MimeType.JSON);
   } catch (error) {

@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
@@ -378,9 +378,21 @@
             </div>
           </aside>
 
-          <!-- Right: 3-Field Form (Local, Nombre, Celular) -->
+          <!-- Right: Form (Comercio & Código pre-llenados + Local, Nombre, Celular) -->
           <div class="form-card">
             <form id="sorteo-form" novalidate>
+              <div class="form-row-2" id="sponsor-prefill-row">
+                <div class="form-group">
+                  <label for="comercio">Comercio</label>
+                  <input type="text" id="comercio" name="comercio" placeholder="Nombre del comercio" autocomplete="organization">
+                </div>
+
+                <div class="form-group">
+                  <label for="codigo">Código</label>
+                  <input type="text" id="codigo" name="codigo" placeholder="Código de sorteo" autocomplete="off">
+                </div>
+              </div>
+
               <div class="form-group">
                 <label for="local">Local / Comercio de confianza <span class="req">*</span></label>
                 <div class="select-wrap">
@@ -563,8 +575,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="config.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 
 </html>
