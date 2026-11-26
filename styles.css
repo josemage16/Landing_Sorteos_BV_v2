@@ -716,7 +716,7 @@ button {
 
 .ticket-perforation.dark-notch::before,
 .ticket-perforation.dark-notch::after {
-  background: var(--bg-page);
+  background: #ffffff;
 }
 
 .ticket-footer {
@@ -1768,6 +1768,10 @@ button {
   .hero-actions .btn-pill,
   .bv-actions .btn-pill {
     width: 100%;
+  }
+
+  .ticket-top {
+    padding-top: 26px;
   }
 
   .ticket-top,
